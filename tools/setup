@@ -32,7 +32,7 @@ elif [[ "${SETUP_PULL:-1}" == 0 ]]; then
 else
   command -v forge >/dev/null || "$rt" pull -q "$FOUNDRY_IMAGE"
   command -v sui >/dev/null || [[ "$(uname -sm)" == "Linux x86_64" ]] || "$rt" pull -q "$SUI_IMAGE"
-  echo "Anchor image ($ANCHOR_IMAGE, about 7 GB) is pulled on first use; no Solana program builds in this repo yet."
+  echo "Anchor image ($ANCHOR_IMAGE, about 7 GB) is pulled on first use, by svm:build or svm:test."
 fi
 
 step "sui"

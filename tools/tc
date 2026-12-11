@@ -73,7 +73,7 @@ if [[ "$rt" == podman ]]; then args+=(--user 0:0)
 elif [[ "$family" != anchor ]]; then args+=(--user "$(id -u):$(id -g)"); fi
 case "$family" in
   foundry) args+=(-e HOME=/tc-cache -e FOUNDRY_DISABLE_NIGHTLY_WARNING=1) ;;
-  anchor) args+=(-e CARGO_HOME=/tc-cache/cargo -e PATH=/root/.cargo/bin:/root/.local/share/solana/install/active_release/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin) ;;
+  anchor) args+=(-e CARGO_HOME=/tc-cache/cargo -e PATH=/root/.cargo/bin:/root/.local/share/solana/install/active_release/bin:/root/.nvm/versions/node/v20.16.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin) ;;
   sui) args+=(-e HOME=/tc-cache) ;;
 esac
 for v in SUI_CONFIG_DIR SUI_CLIENT_CONFIG FOUNDRY_PROFILE RUST_LOG; do
@@ -81,4 +81,9 @@ for v in SUI_CONFIG_DIR SUI_CLIENT_CONFIG FOUNDRY_PROFILE RUST_LOG; do
 done
 
 say "$cmd not on PATH; running in $rt $image"
+if [[ "$rt" != podman && "$family" == anchor ]]; then
+  # Rootful docker runs the Anchor image as root; hand what it wrote back to the caller.
+  exec "$rt" "${args[@]}" -e TC_OWNER="$(id -u):$(id -g)" "$image" bash -c \
+    '"$@"; rc=$?; chown -R "$TC_OWNER" "$PWD" /tc-cache 2>/dev/null; exit $rc' tc "$@"
+fi
 exec "$rt" "${args[@]}" "$image" "$@"

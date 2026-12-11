@@ -27,10 +27,22 @@ overrides the same lockfile had 42 findings (22 high); after them it has 4, none
 The JavaScript packages are development dependencies: the bench compiles Solidity sources
 from them and ships no JavaScript runtime.
 
-## The Solana (Rust) alerts did not come across
+## Solana (Rust) advisories in `contracts/svm/Cargo.lock` (11 Dec 2026)
 
-The source workspace's Solana Cargo lockfile carried open Rust advisories (among them
-rustls-webpki, through the Solana client crates' reqwest 0.11). No Solana program moved to
-this repository (see the README, "Deliberately absent"), so there is no `Cargo.lock` here and
-none of those alerts applies to it. When the first Solana program comes back, its lockfile's
-advisories are read again and listed here.
+Read with OSV-Scanner v2.2.4 (`osv-scanner scan source --lockfile contracts/svm/Cargo.lock`),
+which checks the RustSec and GitHub advisory databases. They come with Solana 2.1 and Anchor
+0.31.1, the versions the pinned platform-tools (cargo 1.79) can build. Most of them clear only
+when the toolchain pins move to Solana 2.2+ and a newer Anchor.
+
+**In the on-chain program** (`counter`'s normal dependency tree, through `anchor-lang` and
+`solana-program` 2.1): `bincode` 1.3.3 (unmaintained), `borsh` 0.10.4, `curve25519-dalek`
+4.1.3, `libsecp256k1` 0.6.0 (unmaintained) and `rand` 0.7.3. The counter calls none of the
+affected paths: it deserializes its own Anchor account, and does no signature, curve or random
+operations.
+
+**Only in the test harness** (Mollusk pulls in the Solana runtime and its HTTP client; none of
+it runs on chain, and the tests make no network calls): `rustls` 0.21, `rustls-webpki` 0.101,
+`rustls-pemfile`, `webpki-roots` 0.25, `h2` 0.3, `ed25519-dalek` 1.0.1, `curve25519-dalek`
+3.2.1, `memmap2` 0.5, `solana_rbpf` 0.8.5, `serde_with` 3.16.1 (its fix needs Rust 1.88, past
+the pinned 1.86), `chrono`, `humantime`, `atty`, `derivative` and `paste`. `openssl` was moved to
+0.10.80, which clears its three advisories.

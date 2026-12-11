@@ -48,3 +48,18 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: sui move test (every package, pinned CLI, checksum verified)
         run: pnpm nx run sui:test
+
+  svm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: anchor build and cargo test-sbf in the pinned Anchor image (about 7 GB)
+        env:
+          TC_STRICT: "1"
+        run: pnpm nx run svm:build && pnpm nx run svm:test

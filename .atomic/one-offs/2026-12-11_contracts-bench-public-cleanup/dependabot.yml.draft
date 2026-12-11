@@ -9,6 +9,11 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+  - package-ecosystem: cargo
+    directory: /contracts/svm
+    schedule:
+      interval: weekly
+    # platform-tools' cargo is 1.79: an update to a Rust 2024 crate fails svm:build (README, Solana).
   - package-ecosystem: github-actions
     directory: /
     schedule:
