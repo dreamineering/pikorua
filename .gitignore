@@ -1,0 +1,19 @@
+node_modules/
+.nx/
+dist/
+*.log
+# local environment files (keys, RPC URLs); the committed example ends in .example
+/**/.env
+/**/.env.local
+/**/.env.production
+# EVM build output and the forge-std checkout (tools/forge-std-fetch)
+contracts/evm/out/
+contracts/evm/cache_forge/
+contracts/evm/lib/
+# Sui harness state: repo-local client config and key, local deployments, Move builds
+contracts/sui/.sui/
+contracts/sui/deployments/local/
+contracts/sui/experiments-ts/*/node_modules/
+contracts/sui/move/**/build/
+sui.keystore
+sui.aliases

@@ -1,0 +1,9 @@
+[package]
+name = "prediction_game"
+version = "0.1.0"
+edition = "2024.beta"
+
+[dependencies]
+
+[addresses]
+prediction_game = "0x0"

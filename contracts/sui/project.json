@@ -1,0 +1,214 @@
+{
+  "name": "sui",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "contracts/sui/move",
+  "projectType": "library",
+  "tags": [
+    "chain:sui",
+    "toolchain:sui"
+  ],
+  "targets": {
+    "install": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash scripts/install.sh",
+        "cwd": "contracts/sui"
+      }
+    },
+    "bootstrap": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "install"
+      ],
+      "options": {
+        "command": "bash scripts/bootstrap.sh",
+        "cwd": "contracts/sui"
+      }
+    },
+    "doctor": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash scripts/doctor.sh",
+        "cwd": "contracts/sui"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/toolchain.env",
+        "{projectRoot}/quarantine.txt",
+        "{projectRoot}/scripts/move.sh",
+        "{projectRoot}/scripts/lib/**",
+        "{projectRoot}/Move.toml",
+        "{projectRoot}/move/**/Move.toml",
+        "{projectRoot}/move/**/Move.lock",
+        "{projectRoot}/move/**/sources/**/*.move",
+        "{projectRoot}/move/**/tests/**/*.move",
+        "{workspaceRoot}/toolchains.env"
+      ],
+      "outputs": [],
+      "dependsOn": [
+        "bootstrap"
+      ],
+      "options": {
+        "command": "bash scripts/move.sh build",
+        "cwd": "contracts/sui"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/toolchain.env",
+        "{projectRoot}/quarantine.txt",
+        "{projectRoot}/scripts/move.sh",
+        "{projectRoot}/scripts/lib/**",
+        "{projectRoot}/Move.toml",
+        "{projectRoot}/move/**/Move.toml",
+        "{projectRoot}/move/**/Move.lock",
+        "{projectRoot}/move/**/sources/**/*.move",
+        "{projectRoot}/move/**/tests/**/*.move",
+        "{workspaceRoot}/toolchains.env"
+      ],
+      "outputs": [],
+      "dependsOn": [
+        "bootstrap"
+      ],
+      "options": {
+        "command": "bash scripts/move.sh test",
+        "cwd": "contracts/sui"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "bootstrap"
+      ],
+      "options": {
+        "command": "bash scripts/move.sh lint",
+        "cwd": "contracts/sui"
+      }
+    },
+    "move-test": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "bootstrap"
+      ],
+      "options": {
+        "command": "bash scripts/move.sh test",
+        "cwd": "contracts/sui"
+      }
+    },
+    "localnet-up": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "bootstrap"
+      ],
+      "options": {
+        "command": "bash scripts/localnet.sh up",
+        "cwd": "contracts/sui"
+      }
+    },
+    "localnet-down": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash scripts/localnet.sh down",
+        "cwd": "contracts/sui"
+      }
+    },
+    "localnet-status": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash scripts/localnet.sh status",
+        "cwd": "contracts/sui"
+      }
+    },
+    "localnet-reset": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash scripts/localnet.sh reset",
+        "cwd": "contracts/sui"
+      }
+    },
+    "localnet": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "dependsOn": [
+        "bootstrap"
+      ],
+      "options": {
+        "command": "bash scripts/localnet.sh run",
+        "cwd": "contracts/sui"
+      }
+    },
+    "fund": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash scripts/fund.sh",
+        "cwd": "contracts/sui"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash scripts/publish.sh",
+        "cwd": "contracts/sui"
+      }
+    },
+    "walrus-config": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "bootstrap"
+      ],
+      "options": {
+        "command": "bash scripts/walrus.sh config",
+        "cwd": "contracts/sui"
+      }
+    },
+    "walrus-info": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "walrus-config"
+      ],
+      "options": {
+        "command": "bash scripts/walrus.sh info",
+        "cwd": "contracts/sui"
+      }
+    },
+    "walrus-status": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "walrus-config"
+      ],
+      "options": {
+        "command": "bash scripts/walrus.sh status",
+        "cwd": "contracts/sui"
+      }
+    },
+    "walrus-get-wal": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "walrus-config"
+      ],
+      "options": {
+        "command": "bash scripts/walrus.sh get-wal",
+        "cwd": "contracts/sui"
+      }
+    },
+    "new-experiment": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash scripts/new-experiment.sh",
+        "cwd": "contracts/sui"
+      }
+    },
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "find move -name build -type d -prune -exec rm -rf {} +",
+        "cwd": "contracts/sui"
+      }
+    }
+  }
+}

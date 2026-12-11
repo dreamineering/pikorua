@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Builds the devcontainer image (localhost/pikorua-dev:toolchains) from
+# .devcontainer/Dockerfile, passing every pin from toolchains.env as a build arg.
+# The tag carries a hash of toolchains.env and the Dockerfile, so a bump rebuilds and
+# an unchanged pin set reuses the image. Runs as the devcontainer's initializeCommand.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+rt="${TC_RUNTIME:-$(command -v podman >/dev/null 2>&1 && echo podman || echo docker)}"
+command -v "$rt" >/dev/null 2>&1 || { echo "dev-image-build: no podman or docker" >&2; exit 1; }
+
+args=()
+while IFS='=' read -r key value; do
+  [[ "$key" =~ ^[A-Z0-9_]+$ ]] && args+=(--build-arg "$key=$value")
+done < "$ROOT/toolchains.env"
+
+stamp="$(cat "$ROOT/toolchains.env" "$ROOT/.devcontainer/Dockerfile" | sha256sum | cut -c1-12)"
+image="localhost/pikorua-dev"
+if "$rt" image exists "$image:$stamp" 2>/dev/null || "$rt" image inspect "$image:$stamp" >/dev/null 2>&1; then
+  echo "dev-image-build: $image:$stamp is current"
+else
+  "$rt" build "${args[@]}" -t "$image:$stamp" -f "$ROOT/.devcontainer/Dockerfile" "$ROOT/.devcontainer"
+fi
+"$rt" tag "$image:$stamp" "$image:toolchains"

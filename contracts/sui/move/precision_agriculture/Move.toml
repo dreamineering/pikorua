@@ -1,0 +1,9 @@
+[package]
+name = "precision_agriculture"
+version = "0.1.0"
+edition = "2024.beta"
+
+[dependencies]
+
+[addresses]
+precision_agriculture = "0x0"

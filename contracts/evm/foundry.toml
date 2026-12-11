@@ -1,0 +1,66 @@
+[profile.default]
+src = "contracts"
+out = "out"
+libs = [
+  "lib",
+  "node_modules"
+]
+remappings = [
+  "@openzeppelin/=node_modules/@openzeppelin/",
+  "@chainlink/=node_modules/@chainlink/",
+  "@chainlink/contracts/=node_modules/@chainlink/contracts/",
+  "@chainlink/contracts/src/v0.8/interfaces/=node_modules/@chainlink/contracts/src/v0.8/shared/interfaces/",
+  "@chainlink/contracts/src/v0.8/tests/=node_modules/@chainlink/contracts/src/v0.8/shared/mocks/",
+  "@chainlink/contracts-ccip/=node_modules/@chainlink/contracts-ccip/",
+  "@chainlink/contracts-ccip/src/v0.8/ccip/=node_modules/@chainlink/contracts-ccip/contracts/",
+  "forge-std/=lib/forge-std/src/"
+]
+test = "test"
+script = "script"
+broadcast = "broadcast"
+cache_path = "cache_forge"
+
+# Patrick Collins recommended optimizer settings
+optimizer = true
+optimizer_runs = 200
+solc_version = "0.8.25"
+
+# Security best practices
+via_ir = false
+bytecode_hash = "none"
+cbor_metadata = false
+
+# Testing configuration
+fuzz = { runs = 256 }
+invariant = { runs = 256 }
+
+# Network configs: name an endpoint with --rpc-url <name>; the default profile never forks
+etherscan_api_key = "${ETHERSCAN_API_KEY}"
+
+# Formatting
+fmt = { line_length = 120, tab_width = 4, bracket_spacing = true }
+
+[profile.ci]
+fuzz = { runs = 10_000 }
+invariant = { runs = 1_000 }
+
+[profile.deep]
+# Patrick Collins' thorough testing profile
+fuzz = { runs = 50_000 }
+invariant = { runs = 5_000 }
+
+[rpc_endpoints]
+mainnet = "${ETH_RPC_URL}"
+sepolia = "${SEPOLIA_RPC_URL}"
+arbitrum = "${ARBITRUM_RPC_URL}"
+optimism = "${OPTIMISM_RPC_URL}"
+polygon = "${POLYGON_RPC_URL}"
+localhost = "http://localhost:8545"
+anvil = "http://localhost:8545"
+
+[etherscan]
+mainnet = { key = "${ETHERSCAN_API_KEY}" }
+sepolia = { key = "${ETHERSCAN_API_KEY}" }
+arbitrum = { key = "${ARBISCAN_API_KEY}" }
+optimism = { key = "${OPTIMISTIC_ETHERSCAN_API_KEY}" }
+polygon = { key = "${POLYGONSCAN_API_KEY}" }

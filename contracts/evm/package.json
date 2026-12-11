@@ -1,0 +1,30 @@
+{
+  "name": "@pikorua/evm",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build": "bash ../../tools/tc forge build",
+    "test": "bash ../../tools/tc forge test",
+    "test:coverage": "bash ../../tools/tc forge coverage",
+    "test:gas": "bash ../../tools/tc forge test --gas-report",
+    "test:fuzz": "echidna-test . --contract TestContract",
+    "deploy:local": "bash ../../tools/tc forge script script/Deploy.s.sol --rpc-url localhost --broadcast",
+    "deploy:testnet": "bash ../../tools/tc forge script script/Deploy.s.sol --rpc-url $TESTNET_RPC --broadcast --verify",
+    "verify": "bash ../../tools/tc forge verify-contract",
+    "slither": "slither .",
+    "format": "bash ../../tools/tc forge fmt",
+    "anvil": "bash ../../tools/tc anvil --fork-url $MAINNET_RPC"
+  },
+  "devDependencies": {
+    "@chainlink/contracts": "1.5.0",
+    "@chainlink/contracts-ccip": "1.6.4",
+    "@openzeppelin/contracts": "5.4.0",
+    "@openzeppelin/contracts-upgradeable": "5.4.0",
+    "@tanstack/react-query": "5.90.5",
+    "ethers": "6.16.0",
+    "react": "19.2.4",
+    "viem": "2.45.1",
+    "wagmi": "3.7.11"
+  },
+  "private": true
+}

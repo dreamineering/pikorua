@@ -1,0 +1,8 @@
+[package]
+name = "smart_city"
+version = "0.1.0"
+
+[dependencies]
+
+[addresses]
+smart_city = "0x0"

@@ -1,0 +1,12 @@
+{
+  "name": "experiment-intent-spend-cap",
+  "private": true,
+  "type": "module",
+  "description": "Intent Link slice 1 B2: localnet-only allowance spend-cap run. Throwaway; not an Nx project; not in the pnpm workspace.",
+  "scripts": {
+    "b2": "node --experimental-strip-types src/b2.ts"
+  },
+  "dependencies": {
+    "@mysten/sui": "2.37.0"
+  }
+}

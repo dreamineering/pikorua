@@ -1,0 +1,9 @@
+[package]
+name = "lab_anchor"
+version = "0.1.0"
+edition = "2024.beta"
+
+[dependencies]
+
+[addresses]
+lab_anchor = "0x0"

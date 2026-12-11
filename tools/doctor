@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Prints what the bench has on this machine: each pinned toolchain natively (and at which
+# version), the container runtime and which pinned images are pulled, and the workspace.
+# Read-only. Exits 0; the lines say what each target will do (native, container or skip).
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck source=../toolchains.env
+source "$ROOT/toolchains.env"
+
+row() { printf '  %-8s %-10s %-22s %s\n' "$1" "$2" "$3" "$4"; }
+ver() { command -v "$1" >/dev/null 2>&1 && { "$@" 2>/dev/null </dev/null | head -1; } || true; }
+
+rt=""
+for r in ${TC_RUNTIME:-podman docker}; do command -v "$r" >/dev/null 2>&1 && { rt="$r"; break; }; done
+
+pulled() {
+  [[ -n "$rt" ]] || { echo "no runtime"; return; }
+  local ref="${1%@*}"
+  if "$rt" image inspect "$1" >/dev/null 2>&1 || "$rt" image inspect "$ref" >/dev/null 2>&1; then echo pulled; else echo "not pulled"; fi
+}
+
+echo "pikorua doctor (pins: toolchains.env)"
+echo
+echo "container runtime: ${rt:-none (targets that need a missing binary will SKIP)}"
+[[ -n "$rt" ]] && echo "  $("$rt" --version 2>/dev/null | head -1)"
+echo
+printf '  %-8s %-10s %-22s %s\n' tool pin native image
+row node  "$NODE_VERSION"  "$(ver node --version)"  "-"
+row pnpm  "$PNPM_VERSION"  "$(ver pnpm --version)"  "-"
+row forge "$FOUNDRY_VERSION" "$(ver forge --version | awk '{print $3}')" "$(pulled "$FOUNDRY_IMAGE")"
+row anchor "$ANCHOR_VERSION" "$(ver anchor --version | awk '{print $2}')" "$(pulled "$ANCHOR_IMAGE")"
+row solana "$SOLANA_VERSION" "$(ver solana --version | awk '{print $2}')" "(in anchor image)"
+row cargo "$RUST_VERSION" "$(ver cargo --version | awk '{print $2}')" "(in anchor image)"
+row sui   "$SUI_CLI_VERSION" "$(ver sui --version | awk '{print $2}')" "$(pulled "$SUI_IMAGE")"
+row walrus "$WALRUS_CLI_VERSION" "$(ver walrus --version | awk '{print $2}')" "(native only)"
+echo
+echo "workspace"
+[[ -d "$ROOT/node_modules" ]] && echo "  node_modules installed" || echo "  node_modules missing -> pnpm install"
+[[ -d "$ROOT/contracts/evm/lib/forge-std" ]] && echo "  forge-std present" || echo "  forge-std missing -> bash tools/forge-std-fetch"
+[[ -f "$ROOT/contracts/sui/.sui/client/client.yaml" ]] && echo "  sui harness client config present" || echo "  sui harness client config missing -> pnpm nx run sui:bootstrap"
+echo
+echo "tools/tc runs a native binary when one is on PATH, whatever its version (TC_MODE=container forces"
+echo "the pinned image); otherwise the pinned image. The Sui harness is stricter: native only at the pin."

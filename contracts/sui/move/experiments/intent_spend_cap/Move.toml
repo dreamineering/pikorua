@@ -1,0 +1,7 @@
+[package]
+name = "intent_spend_cap"
+version = "0.1.0"
+edition = "2024.beta"
+
+[addresses]
+intent_spend_cap = "0x0"

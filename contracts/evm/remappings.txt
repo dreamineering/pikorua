@@ -1,0 +1,8 @@
+forge-std/=lib/forge-std/src/
+@openzeppelin/=node_modules/@openzeppelin/
+@chainlink/=node_modules/@chainlink/
+@chainlink/contracts/=node_modules/@chainlink/contracts/
+@chainlink/contracts/src/v0.8/interfaces/=node_modules/@chainlink/contracts/src/v0.8/shared/interfaces/
+@chainlink/contracts/src/v0.8/tests/=node_modules/@chainlink/contracts/src/v0.8/shared/mocks/
+@chainlink/contracts-ccip/=node_modules/@chainlink/contracts-ccip/
+@chainlink/contracts-ccip/src/v0.8/ccip/=node_modules/@chainlink/contracts-ccip/contracts/

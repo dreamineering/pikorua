@@ -1,0 +1,8 @@
+[package]
+name = "depin_core"
+version = "0.1.0"
+
+[dependencies]
+
+[addresses]
+depin_core = "0x0"

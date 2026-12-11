@@ -1,0 +1,4 @@
+# Packages that do not build under the pinned toolchain (toolchain.env).
+# move.sh skips them when no package is named; doctor reports them.
+# Fix a package, delete its line, and `nx run sui:test` must stay green.
+# Empty: every package builds and tests green (11 Dec 2026, sui 1.82.2, --build-env testnet).

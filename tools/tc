@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# tc: run a chain toolchain command natively when its binary is on PATH, otherwise in
+# the digest-pinned image from toolchains.env. With neither the binary nor a container
+# runtime, it says so and skips (exit 0), or fails when TC_STRICT=1.
+#
+#   tools/tc <command> [args...]       e.g. tools/tc forge test, tools/tc anchor build
+#
+# The family, and so the image, follows from the command:
+#   foundry  forge cast anvil chisel
+#   anchor   anchor cargo rustc solana solana-keygen solana-test-validator
+#   sui      sui
+# TC_MODE=native|container forces one route. TC_RUNTIME=podman|docker picks the runtime.
+# The repository is mounted at its own absolute path, so absolute paths work inside.
+# Invoked through a symlink named after a command (tools/bin/sui), it runs that command.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+# shellcheck source=../toolchains.env
+source "$ROOT/toolchains.env"
+
+self="$(basename "$0")"
+if [[ "$self" != "tc" ]]; then set -- "$self" "$@"; fi
+[[ $# -gt 0 ]] || { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+cmd="$1"
+
+case "$cmd" in
+  forge|cast|anvil|chisel) family=foundry; image="$FOUNDRY_IMAGE"; want="$FOUNDRY_VERSION" ;;
+  anchor|cargo|rustc|solana|solana-keygen|solana-test-validator) family=anchor; image="$ANCHOR_IMAGE"; want="$ANCHOR_VERSION" ;;
+  sui) family=sui; image="$SUI_IMAGE"; want="$SUI_CLI_VERSION" ;;
+  *) echo "tc: unknown command '$cmd' (forge cast anvil chisel anchor cargo rustc solana solana-keygen solana-test-validator sui)" >&2; exit 2 ;;
+esac
+
+say() { printf '[tc] %s\n' "$*" >&2; }
+
+# A native binary, unless it is this wrapper itself (tools/bin on PATH).
+native_bin() {
+  local p
+  p="$(type -P "$cmd" 2>/dev/null || true)"
+  [[ -n "$p" && "$(readlink -f "$p")" != "$(readlink -f "$0")" ]] && printf '%s\n' "$p"
+}
+
+runtime() {
+  if [[ -n "${TC_RUNTIME:-}" ]]; then command -v "$TC_RUNTIME" >/dev/null && printf '%s\n' "$TC_RUNTIME"; return; fi
+  local r
+  for r in podman docker; do
+    if command -v "$r" >/dev/null 2>&1; then printf '%s\n' "$r"; return; fi
+  done
+}
+
+mode="${TC_MODE:-auto}"
+nat="$(native_bin || true)"
+if [[ "$mode" == native || ( "$mode" == auto && -n "$nat" ) ]]; then
+  [[ -n "$nat" ]] || { say "TC_MODE=native but $cmd is not on PATH"; exit 1; }
+  exec "$nat" "${@:2}"
+fi
+
+rt="$(runtime || true)"
+if [[ -z "$rt" ]]; then
+  msg="SKIP $cmd: not on PATH and no container runtime (podman or docker). Install the $family toolchain ($want), open the devcontainer, or install podman."
+  if [[ "${TC_STRICT:-0}" == 1 ]]; then say "${msg/SKIP/FAIL}"; exit 1; fi
+  say "$msg"
+  exit 0
+fi
+
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/pikorua/$family"
+mkdir -p "$cache"
+args=(run --rm -i -v "$ROOT:$ROOT" -v "$cache:/tc-cache" -w "$PWD" --entrypoint "")
+[[ -t 0 && -t 1 ]] && args+=(-t)
+# Rootless podman maps container root to the calling user, so files written stay ours.
+# Rootful docker would write root-owned files: run as the caller there, except for the
+# Anchor image, whose toolchain lives under /root.
+if [[ "$rt" == podman ]]; then args+=(--user 0:0)
+elif [[ "$family" != anchor ]]; then args+=(--user "$(id -u):$(id -g)"); fi
+case "$family" in
+  foundry) args+=(-e HOME=/tc-cache -e FOUNDRY_DISABLE_NIGHTLY_WARNING=1) ;;
+  anchor) args+=(-e CARGO_HOME=/tc-cache/cargo -e PATH=/root/.cargo/bin:/root/.local/share/solana/install/active_release/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin) ;;
+  sui) args+=(-e HOME=/tc-cache) ;;
+esac
+for v in SUI_CONFIG_DIR SUI_CLIENT_CONFIG FOUNDRY_PROFILE RUST_LOG; do
+  [[ -n "${!v:-}" ]] && args+=(-e "$v=${!v}")
+done
+
+say "$cmd not on PATH; running in $rt $image"
+exec "$rt" "${args[@]}" "$image" "$@"

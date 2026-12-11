@@ -1,0 +1,41 @@
+packages:
+  - 'contracts/*'
+  # Sui experiment spikes own their lockfiles (pnpm install --ignore-workspace).
+  - '!contracts/sui/experiments-ts/**'
+  - '!contracts/sui/scripts/templates/**'
+
+autoInstallPeers: false
+
+# A package version must be a week old before it installs: a compromised release is
+# usually found and pulled within days.
+minimumReleaseAge: 10080
+
+overrides:
+  # @chainlink/contracts pins @zksync/contracts to a GitHub tarball (codeload.github.com),
+  # which sandboxed installs cannot fetch (403). Nothing in the bench imports zksync.
+  '@chainlink/contracts>@zksync/contracts': '-'
+  # Security overrides carried over from the stackmates workspace, only those that match a package in
+  # this lockfile (pnpm audit, 6 Dec 2026). Each holds the fix inside the major its dependents accept.
+  '@openzeppelin/contracts-upgradeable': '>=4.8.3 <6'
+  tmp: '>=0.2.6'
+  'ws@>=8.0.0 <8.23.0': '>=8.23.0 <9.0.0'
+  ws: '>=8.20.1 <9'
+  axios: '>=1.20.0 <2.0.0'
+  follow-redirects: '>=1.16.2 <2.0.0'
+  'smol-toml@>=1.0.0 <1.9.0': '>=1.9.0 <2.0.0'
+  glob: '>=14.0.2 <15'
+  # Bounded below 11: minimatch 11 drops makeRe, which Nx calls.
+  'minimatch@>=9 <11': '>=10.2.3 <11'
+  'minimatch@>=7 <9': '>=7.4.7'
+  'minimatch@>=5 <7': '>=5.1.7'
+  'minimatch@>=3 <5': '>=3.1.4'
+  'brace-expansion@>=4': '>=5.0.12 <6'
+  'brace-expansion@>=2 <4': '>=2.0.3'
+  'brace-expansion@<2': '>=1.1.13'
+
+onlyBuiltDependencies:
+  - nx
+
+ignoredBuiltDependencies:
+  # chainlink pulls it in; its postinstall is not needed to compile the bench.
+  - '@arbitrum/nitro-contracts'

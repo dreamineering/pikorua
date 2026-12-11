@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*", "{workspaceRoot}/toolchains.env"]
+  },
+  "targetDefaults": {
+    "build": { "cache": true },
+    "test": { "cache": true, "dependsOn": ["build"] }
+  },
+  "defaultBase": "main"
+}

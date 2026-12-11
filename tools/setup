@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# One command to a working bench, on a laptop, in the devcontainer or for an agent:
+#   bash tools/setup
+# Installs the workspace, fetches forge-std, gets each chain toolchain (native when it is
+# already at its pin, else the digest-pinned image), bootstraps the Sui harness, and
+# ends with the doctor. Safe to run again. SETUP_PULL=0 skips image pulls.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+# shellcheck source=../toolchains.env
+source "$ROOT/toolchains.env"
+step() { printf '\n== %s\n' "$*"; }
+
+step "node and pnpm"
+command -v node >/dev/null || { echo "node is required (pin $NODE_VERSION, see .nvmrc)"; exit 1; }
+if ! command -v pnpm >/dev/null || [[ "$(pnpm --version)" != "$PNPM_VERSION" ]]; then
+  corepack enable >/dev/null 2>&1 && corepack prepare "pnpm@$PNPM_VERSION" --activate || npm install -g "pnpm@$PNPM_VERSION"
+fi
+pnpm install --frozen-lockfile
+
+step "forge-std"
+bash tools/forge-std-fetch
+
+rt=""
+for r in podman docker; do command -v "$r" >/dev/null 2>&1 && { rt="$r"; break; }; done
+
+step "toolchain images"
+if [[ -z "$rt" ]]; then
+  echo "no podman or docker: targets whose binary is not on PATH will SKIP (see doctor)"
+elif [[ "${SETUP_PULL:-1}" == 0 ]]; then
+  echo "SETUP_PULL=0: not pulling"
+else
+  command -v forge >/dev/null || "$rt" pull -q "$FOUNDRY_IMAGE"
+  command -v sui >/dev/null || [[ "$(uname -sm)" == "Linux x86_64" ]] || "$rt" pull -q "$SUI_IMAGE"
+  echo "Anchor image ($ANCHOR_IMAGE, about 7 GB) is pulled on first use; no Solana program builds in this repo yet."
+fi
+
+step "sui"
+if [[ "$(uname -sm)" == "Linux x86_64" ]]; then
+  bash contracts/sui/scripts/install.sh sui
+fi
+pnpm nx run sui:bootstrap
+
+step "doctor"
+bash tools/doctor

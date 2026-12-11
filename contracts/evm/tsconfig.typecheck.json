@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "incremental": false,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false
+  },
+  "references": [],
+  "include": ["src/**/*.ts"],
+  "exclude": ["**/*.spec.*", "**/*.test.*", "**/__tests__/**", "**/*.stories.*"]
+}

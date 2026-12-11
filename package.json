@@ -1,0 +1,22 @@
+{
+  "name": "pikorua",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A multi-chain smart contract bench: Foundry (EVM), Sui Move and Anchor (Solana) as Nx projects with pinned toolchains.",
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "bash tools/setup",
+    "doctor": "bash tools/doctor",
+    "build": "nx run-many -t build",
+    "test": "nx run-many -t test"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "nx": "22.7.12",
+    "typescript": "5.9.2"
+  }
+}

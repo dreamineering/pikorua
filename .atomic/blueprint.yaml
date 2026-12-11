@@ -1,0 +1,27 @@
+# Environment blueprint (Devin semantics): initialize runs once to build the machine,
+# maintenance runs at the start of every session to bring dependencies up to date,
+# knowledge is what an agent should know before it touches the bench.
+initialize: |
+  bash tools/setup
+
+maintenance: |
+  pnpm install --frozen-lockfile
+  bash tools/forge-std-fetch
+  bash tools/doctor
+
+knowledge:
+  - name: pins
+    contents: |
+      Every toolchain version and image digest lives in toolchains.env, and nowhere else.
+      contracts/sui/toolchain.env only sources it. Bump a pin there, then run bash tools/doctor.
+  - name: running a chain toolchain
+    contents: |
+      Run Nx targets (pnpm nx run evm:test, pnpm nx run sui:test). Heavy commands go through
+      tools/tc, which runs the native binary when it is on PATH, otherwise the digest-pinned
+      image, and prints SKIP with the reason when there is neither (TC_STRICT=1 makes that fail).
+      Never call sui directly: the Sui harness keeps keys in contracts/sui/.sui, never ~/.sui.
+  - name: what is missing on purpose
+    contents: |
+      No Solana program is in the bench yet: the six Anchor programs did not compile at the
+      source and stayed behind (README, "Deliberately absent"). The Anchor toolchain stays pinned
+      so the first program to come back has a working path.

@@ -1,0 +1,12 @@
+# gitleaks configuration: the default rules, plus two public values that are not secrets.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Published test values"
+regexes = [
+  # Anvil and Hardhat's well-known private key for test account 0 (public, funded only on local chains).
+  '''0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80''',
+  # Chainlink VRF v2.5 key hash (gas lane) published in Chainlink's Sepolia docs.
+  '''0x474e34a077df58807dbe9c96d3c009b23b3c6d0cce433e59bbf5b34f823bc56c''',
+]

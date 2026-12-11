@@ -1,0 +1,14 @@
+{
+  "name": "pikorua",
+  "$schema": "./node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "setup": {
+      "executor": "nx:run-commands",
+      "options": { "command": "bash tools/setup" }
+    },
+    "doctor": {
+      "executor": "nx:run-commands",
+      "options": { "command": "bash tools/doctor" }
+    }
+  }
+}

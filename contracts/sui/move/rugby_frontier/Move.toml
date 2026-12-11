@@ -1,0 +1,9 @@
+[package]
+name = "rugby_frontier"
+version = "0.1.0"
+edition = "2024.beta"
+
+[dependencies]
+
+[addresses]
+rugby_frontier = "0x0"

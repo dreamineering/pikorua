@@ -1,0 +1,15 @@
+{
+  "name": "pikorua",
+  "initializeCommand": "bash tools/dev-image-build",
+  "image": "localhost/pikorua-dev:toolchains",
+  "workspaceFolder": "/workspaces/pikorua",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/pikorua,type=bind",
+  "remoteUser": "root",
+  "postCreateCommand": "bash tools/setup",
+  "forwardPorts": [8545, 8899, 9000, 9123],
+  "customizations": {
+    "vscode": {
+      "extensions": ["JuanBlanco.solidity", "rust-lang.rust-analyzer", "mysten.move"]
+    }
+  }
+}
