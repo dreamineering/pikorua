@@ -16,7 +16,8 @@ native binary when it is on PATH and otherwise the digest-pinned image.
 
 ## Before you open a pull request
 
-1. `pnpm nx run evm:test` and `pnpm nx run sui:test` are green.
+1. `pnpm nx run evm:test`, `pnpm nx run sui:test` and `pnpm nx run svm:test` are green. CI runs
+   them, and gitleaks, on every pull request.
 2. A new contract or Move package comes with tests that exercise it.
 3. A package or test that cannot pass yet goes in its project's `quarantine.txt` with the reason,
    not into a green suite by being skipped silently.

@@ -1,4 +1,3 @@
-# DRAFT, not active. Proposed .github/dependabot.yml; needs Wik's yes before it moves under .github/.
 version: 2
 updates:
   - package-ecosystem: npm
