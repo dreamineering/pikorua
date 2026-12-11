@@ -20,8 +20,13 @@ knowledge:
       tools/tc, which runs the native binary when it is on PATH, otherwise the digest-pinned
       image, and prints SKIP with the reason when there is neither (TC_STRICT=1 makes that fail).
       Never call sui directly: the Sui harness keeps keys in contracts/sui/.sui, never ~/.sui.
+  - name: solana
+    contents: |
+      contracts/svm is an Anchor 0.31.1 workspace with one program, counter. pnpm nx run svm:build
+      runs anchor build in the pinned image (about 15 minutes cold, mostly the IDL); svm:test runs
+      cargo test-sbf there (Mollusk, no validator). platform-tools' cargo is 1.79, so Cargo.lock
+      keeps blake3 1.5.5, ahash 0.8.11 and async-compression 0.4.18; a "failed to parse manifest"
+      error after cargo update means a crate moved to Rust 2024: pin it back with --precise.
   - name: what is missing on purpose
     contents: |
-      No Solana program is in the bench yet: the six Anchor programs did not compile at the
-      source and stayed behind (README, "Deliberately absent"). The Anchor toolchain stays pinned
-      so the first program to come back has a working path.
+      README "Not included" lists what was left out of the public bench and why.

@@ -8,4 +8,5 @@
   never `~/.sui`, and never prompts. See `contracts/sui/README.md`.
 - A test or package that fails on arrival goes in its project's `quarantine.txt` with the reason;
   everything else stays green.
-- No Solana program is here yet (README, "Deliberately absent").
+- Solana lives in `contracts/svm` (`pnpm nx run svm:test`). Its `Cargo.lock` is held to crates that
+  platform-tools' cargo 1.79 can parse (README, "Solana: the counter starter").

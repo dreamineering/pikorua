@@ -1,0 +1,48 @@
+{
+  "name": "svm",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "contracts/svm/programs",
+  "projectType": "library",
+  "tags": ["chain:solana", "toolchain:anchor"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/target/deploy", "{projectRoot}/target/idl", "{projectRoot}/target/types"],
+      "options": {
+        "command": "bash ../../tools/tc anchor build",
+        "cwd": "contracts/svm"
+      },
+      "inputs": [
+        "{projectRoot}/Anchor.toml",
+        "{projectRoot}/Cargo.toml",
+        "{projectRoot}/Cargo.lock",
+        "{projectRoot}/programs/**/*",
+        "{workspaceRoot}/toolchains.env"
+      ],
+      "cache": true
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "TC_MODE=container bash ../../tools/tc cargo test-sbf",
+        "cwd": "contracts/svm"
+      },
+      "inputs": [
+        "{projectRoot}/Anchor.toml",
+        "{projectRoot}/Cargo.toml",
+        "{projectRoot}/Cargo.lock",
+        "{projectRoot}/programs/**/*",
+        "{workspaceRoot}/toolchains.env"
+      ],
+      "dependsOn": [],
+      "cache": true
+    },
+    "keys-sync": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash ../../tools/tc anchor keys sync",
+        "cwd": "contracts/svm"
+      }
+    }
+  }
+}

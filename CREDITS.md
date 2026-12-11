@@ -30,6 +30,8 @@ Pikorua stands on other people's work. Thank you.
 | [OpenZeppelin Contracts](https://github.com/OpenZeppelin/openzeppelin-contracts) | MIT | ERC20, ERC721, access control, guards |
 | [Chainlink contracts](https://github.com/smartcontractkit/chainlink) | Package BUSL-1.1; every imported file MIT | Price feeds, VRF, Automation, Functions, CCIP |
 | [Sui framework](https://github.com/MystenLabs/sui) | Apache-2.0 | Every Move package |
+| [Anchor](https://github.com/solana-foundation/anchor) (`anchor-lang`) and [Solana](https://github.com/anza-xyz/agave) (`solana-program`) | Apache-2.0 | The counter program |
+| [Mollusk](https://github.com/anza-xyz/mollusk) | MIT | In-process tests of the counter |
 | [Foundry](https://github.com/foundry-rs/foundry), [Sui CLI](https://github.com/MystenLabs/sui), [Walrus](https://github.com/MystenLabs/walrus), [Anchor](https://github.com/solana-foundation/anchor), [gitleaks](https://github.com/gitleaks/gitleaks) | Their own | Pinned toolchains, run as published |
 
 Full dependency licences: `pnpm licenses list`.
