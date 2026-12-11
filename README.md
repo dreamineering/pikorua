@@ -105,6 +105,9 @@ Two things to know before you change it:
 
 ## Proof
 
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs gitleaks over the full history,
+`evm:test`, `sui:test`, `svm:build` and `svm:test` on every pull request and on `main`.
+
 Recorded at release (11 Dec 2026), on Linux x86_64 with docker 29.8.2:
 
 | Command | Ran in | Result |
