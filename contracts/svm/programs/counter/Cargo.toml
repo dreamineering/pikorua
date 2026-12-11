@@ -20,7 +20,7 @@ idl-build = ["anchor-lang/idl-build"]
 test-sbf = []
 
 [dependencies]
-anchor-lang = "=0.31.1"
+anchor-lang = "=1.2.2"
 
 [dev-dependencies]
 mollusk-svm = "=0.0.15"
