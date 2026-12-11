@@ -15,8 +15,8 @@
     "test": "nx run-many -t test"
   },
   "devDependencies": {
-    "@types/react": "19.2.7",
-    "nx": "22.7.12",
-    "typescript": "5.9.2"
+    "@types/react": "19.3.3",
+    "nx": "24.1.1",
+    "typescript": "7.0.2"
   }
 }
