@@ -2,7 +2,7 @@
 pragma solidity ^0.8.25;
 
 import "forge-std/Script.sol";
-import "../contracts/StackmatesToken.sol";
+import "../contracts/examples/ExampleToken.sol";
 import "../contracts/chainlink/TokenPriceFeed.sol";
 import "../contracts/depin/DeviceRegistry.sol";
 
@@ -11,9 +11,9 @@ contract DeployScript is Script {
         uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
         vm.startBroadcast(deployerPrivateKey);
         
-        // Deploy StackmatesToken
-        StackmatesToken token = new StackmatesToken();
-        console.log("StackmatesToken deployed at:", address(token));
+        // Deploy ExampleToken
+        ExampleToken token = new ExampleToken();
+        console.log("ExampleToken deployed at:", address(token));
         
         // Deploy TokenPriceFeed
         TokenPriceFeed priceFeed = new TokenPriceFeed();

@@ -28,8 +28,8 @@ contract BasicToken is ERC20, ERC20Burnable, Pausable, Ownable {
     
     /**
      * @dev Constructor - deploys token with initial supply
-     * @param name Token name (e.g., "StackMates Token")
-     * @param symbol Token symbol (e.g., "STACK")
+     * @param name Token name (e.g., "Example Token")
+     * @param symbol Token symbol (e.g., "EXT")
      */
     constructor(
         string memory name,

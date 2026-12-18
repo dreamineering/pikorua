@@ -15,7 +15,7 @@ Pikorua stands on other people's work. Thank you.
   - `contracts/evm/test/fuzzing/Stablecoin.fuzz.t.sol`
 
   The same style shapes `contracts/evm/contracts/templates/PatrickCollinsTemplate.sol`,
-  `StackmatesToken.sol`, `RandomNumberConsumer.sol`, `TokenPriceFeed.sol` and the profiles in
+  `examples/ExampleToken.sol`, `RandomNumberConsumer.sol`, `TokenPriceFeed.sol` and the profiles in
   `contracts/evm/foundry.toml`.
 - **Scaffold-ETH**: the loop this bench aims for, where you change a contract and see the result.
 - **Uniswap V2**: `SimpleAMM` follows the constant-product design of the V2 pair (minimum

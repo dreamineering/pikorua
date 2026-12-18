@@ -79,7 +79,7 @@ contract GovernanceDAO is
         TimelockController _timelock,
         address[] memory _guardians
     )
-        Governor("StackMates DAO")
+        Governor("Example DAO")
         GovernorSettings(
             1, // 1 block voting delay
             50400, // 1 week voting period (Ethereum blocks)

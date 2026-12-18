@@ -67,8 +67,8 @@ contract DeployExamples is Script {
         console.log("\n=== Deploying BasicToken ===");
         
         basicToken = new BasicToken(
-            "StackMates Token",
-            "STACK"
+            "Example Token",
+            "EXT"
         );
         
         console.log("BasicToken deployed:", address(basicToken));
@@ -78,7 +78,7 @@ contract DeployExamples is Script {
         console.log("\n=== Deploying NFTCollection ===");
         
         nftCollection = new NFTCollection(
-            "StackMates NFT",
+            "Example NFT",
             "SMNFT",
             BASE_URI,
             deployer // revenue recipient
@@ -114,7 +114,7 @@ contract DeployExamples is Script {
         amm = new SimpleAMM(
             address(tokenA),
             address(tokenB),
-            "StackMates LP",
+            "Example LP",
             "SMLP"
         );
         
@@ -150,7 +150,7 @@ contract DeployExamples is Script {
             address(0x694AA1769357215DE4FAC081bf1f309aDC325306); // Sepolia
         
         stablecoin = new Stablecoin(
-            "StackMates USD",
+            "Example USD",
             "smUSD",
             priceFeed
         );
@@ -163,7 +163,7 @@ contract DeployExamples is Script {
         
         // Deploy governance token
         govToken = new GovernanceToken(
-            "StackMates Governance",
+            "Example Governance",
             "SMGOV",
             1_000_000 * 10**18 // 1M tokens
         );

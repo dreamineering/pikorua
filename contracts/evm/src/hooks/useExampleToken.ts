@@ -1,7 +1,7 @@
 import { useReadContract, useWriteContract } from 'wagmi';
 
 // This will be generated from contract compilation
-const STACKMATES_TOKEN_ABI = [
+const EXAMPLE_TOKEN_ABI = [
   {
     inputs: [],
     name: 'name',
@@ -35,33 +35,33 @@ const STACKMATES_TOKEN_ABI = [
   },
 ] as const;
 
-interface UseStackmatesTokenProps {
+interface UseExampleTokenProps {
   contractAddress: `0x${string}`;
   userAddress?: `0x${string}`;
 }
 
-export function useStackmatesToken({
+export function useExampleToken({
   contractAddress,
   userAddress,
-}: UseStackmatesTokenProps) {
+}: UseExampleTokenProps) {
   // Read token name
   const { data: name } = useReadContract({
     address: contractAddress,
-    abi: STACKMATES_TOKEN_ABI,
+    abi: EXAMPLE_TOKEN_ABI,
     functionName: 'name',
   });
 
   // Read token symbol
   const { data: symbol } = useReadContract({
     address: contractAddress,
-    abi: STACKMATES_TOKEN_ABI,
+    abi: EXAMPLE_TOKEN_ABI,
     functionName: 'symbol',
   });
 
   // Read user balance
   const { data: balance, refetch: refetchBalance } = useReadContract({
     address: contractAddress,
-    abi: STACKMATES_TOKEN_ABI,
+    abi: EXAMPLE_TOKEN_ABI,
     functionName: 'balanceOf',
     args: userAddress ? [userAddress] : undefined,
     query: { enabled: !!userAddress },
@@ -72,7 +72,7 @@ export function useStackmatesToken({
   const transfer = (to: `0x${string}`, amount: bigint) =>
     mutate({
       address: contractAddress,
-      abi: STACKMATES_TOKEN_ABI,
+      abi: EXAMPLE_TOKEN_ABI,
       functionName: 'transfer',
       args: [to, amount],
     });

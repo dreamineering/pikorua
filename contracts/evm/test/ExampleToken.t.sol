@@ -2,10 +2,10 @@
 pragma solidity ^0.8.25;
 
 import "forge-std/Test.sol";
-import "../contracts/StackmatesToken.sol";
+import "../contracts/examples/ExampleToken.sol";
 
-contract StackmatesTokenTest is Test {
-    StackmatesToken public token;
+contract ExampleTokenTest is Test {
+    ExampleToken public token;
     address public owner;
     address public user1;
     address public user2;
@@ -15,7 +15,7 @@ contract StackmatesTokenTest is Test {
         user1 = address(0x1);
         user2 = address(0x2);
         
-        token = new StackmatesToken();
+        token = new ExampleToken();
     }
     
     function testInitialSupply() public {
@@ -24,8 +24,8 @@ contract StackmatesTokenTest is Test {
     }
     
     function testTokenMetadata() public {
-        assertEq(token.name(), "Stackmates");
-        assertEq(token.symbol(), "STACK");
+        assertEq(token.name(), "Example Token");
+        assertEq(token.symbol(), "EXT");
         assertEq(token.decimals(), 18);
     }
     
@@ -40,7 +40,7 @@ contract StackmatesTokenTest is Test {
     function testMintRespectsMaxSupply() public {
         uint256 excessAmount = 901_000_000 * 10**18; // Would exceed max supply
         
-        vm.expectRevert(StackmatesToken.MaxSupplyExceeded.selector);
+        vm.expectRevert(ExampleToken.MaxSupplyExceeded.selector);
         token.mint(user1, excessAmount);
     }
     

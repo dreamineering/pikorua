@@ -1,2 +1,2 @@
 // Export EVM blockchain utilities
-export { useStackmatesToken } from './hooks/useStackmatesToken';
+export { useExampleToken } from './hooks/useExampleToken';

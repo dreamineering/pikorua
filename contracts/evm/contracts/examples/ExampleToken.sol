@@ -8,18 +8,18 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol";
 
 /**
- * @title StackmatesToken
- * @dev ERC20 token with burn, pause, and permit functionality
- * Following Patrick Collins' best practices for production tokens
+ * @title ExampleToken
+ * @notice Teaching example only. It is not issued, offered or planned, and it is not audited.
+ * @dev ERC20 token with burn, pause, and permit functionality, in the style of Cyfrin's Foundry course
  */
-contract StackmatesToken is ERC20, ERC20Burnable, ERC20Pausable, Ownable, ERC20Permit {
+contract ExampleToken is ERC20, ERC20Burnable, ERC20Pausable, Ownable, ERC20Permit {
     uint256 public constant MAX_SUPPLY = 1_000_000_000 * 10**18; // 1 billion tokens
     
     error MaxSupplyExceeded();
     
     constructor() 
-        ERC20("Stackmates", "STACK") 
-        ERC20Permit("Stackmates")
+        ERC20("Example Token", "EXT") 
+        ERC20Permit("Example Token")
         Ownable(msg.sender)
     {
         _mint(msg.sender, 100_000_000 * 10**18); // Initial mint of 100M tokens

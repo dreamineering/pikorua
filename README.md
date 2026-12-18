@@ -4,7 +4,8 @@ A multi-chain smart contract bench in one Nx workspace: Solidity on Foundry (EVM
 and Rust on Solana (Anchor), with every toolchain pinned in one file and run natively or in a
 digest-pinned container. The idea is Scaffold-ETH's loop (change a contract, see the result)
 across chains and oracles in one repository. It is a place to experiment, not a library:
-nothing here is audited or deployed where it holds value.
+nothing here is audited or deployed where it holds value. No token is issued, offered or planned:
+every token contract here is a teaching example.
 
 ## Start
 
